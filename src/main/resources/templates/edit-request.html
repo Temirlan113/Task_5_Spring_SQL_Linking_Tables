@@ -1,0 +1,52 @@
+<div xmlns:th="http://www.thymeleaf.org"
+     xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+     layout:decorate="~{main}">
+    <div layout:fragment="main_content" class="col-md-6 offset-md-3">
+        <div class="card p-4 shadow-sm">
+            <h3>Редактировать заявку</h3>
+            <hr>
+
+            <form th:action="@{'/save-request'}" method="post">
+                <input type="hidden" name="id" th:value="${req.id}">
+
+                <div class="mb-3">
+                    <label class="form-label">ФИО :</label>
+                    <input type="text" name="userName" class="form-control" th:value="${req.userName}">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Курс :</label>
+                    <select name="courseName" class="form-select">
+                        <option th:selected="${req.courseName == 'Java Pro'}" value="Java Pro">Java Pro</option>
+                        <option th:selected="${req.courseName == 'Web Technologies'}" value="Web Technologies">Web
+                            Technologies
+                        </option>
+                        <option th:selected="${req.courseName == 'UX/UI Design'}" value="UX/UI Design">UX/UI Design
+                        </option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Телефон :</label>
+                    <input type="text" name="phone" class="form-control" th:value="${req.phone}">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Комментарии :</label>
+                    <textarea name="commentary" class="form-control" rows="5" th:text="${req.commentary}"></textarea>
+                </div>
+
+                <div class="mb-3 form-check">
+                    <input type="checkbox" name="handled" class="form-check-input" id="handledCheck"
+                           th:checked="${req.handled}">
+                    <label class="form-check-label" for="handledCheck">Обработано</label>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">Сохранить изменения</button>
+                    <a th:href="@{'/details/' + ${req.id}}" class="btn btn-secondary">Отмена</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

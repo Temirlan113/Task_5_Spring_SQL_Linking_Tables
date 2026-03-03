@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <title>CRM Система</title>
+    <link rel="stylesheet" th:href="@{/Bootstrap/css/bootstrap.min.css}">
+    <script th:src="@{/Bootstrap/js/bootstrap.bundle.min.js}"></script>
+    <style>
+        .navbar-custom {
+            background-color: #00695c;
+        }
+
+        .card {
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .new-label {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark navbar-custom mb-4">
+    <div class="container">
+        <a class="navbar-brand font-weight-bold" href="/">CRM Система</a>
+        <div class="navbar-nav">
+            <a class="nav-link" href="/">Все Заявки</a>
+            <a class="nav-link" href="/new-requests">Новые Заявки</a>
+            <a class="nav-link" href="/handled-requests">Обработанные заявки</a>
+            <a class="nav-link" href="/add-request">+ Добавить заявку</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <div layout:fragment="main_content">
+    </div>
+</div>
+
+</body>
+</html>

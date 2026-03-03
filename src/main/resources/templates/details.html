@@ -1,0 +1,57 @@
+<div xmlns:th="http://www.thymeleaf.org"
+     xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+     layout:decorate="~{main}">
+
+    <div layout:fragment="main_content" class="col-md-8 offset-md-2">
+        <div class="card p-4 shadow-sm">
+            <h2 class="mb-4">Детали заявки</h2>
+
+            <div class="mb-3">
+                <label class="text-secondary">ФИО клиента:</label>
+                <p class="fw-bold fs-5" th:text="${req.userName}"></p>
+            </div>
+
+            <div class="mb-3">
+                <label class="text-secondary">Курс:</label>
+                <p class="fw-bold text-primary" th:text="${req.courseName}"></p>
+            </div>
+
+            <div class="mb-3">
+                <label class="text-secondary">Телефон:</label>
+                <p class="fw-bold" th:text="${req.phone}"></p>
+            </div>
+
+            <div class="mb-3">
+                <label class="text-secondary">Комментарий:</label>
+                <div class="p-3 bg-light border rounded" th:text="${req.commentary}"></div>
+            </div>
+
+            <div class="mb-4">
+                <span th:if="${req.handled}" class="badge bg-success p-2">Обработано</span>
+                <span th:if="${!req.handled}" class="badge bg-danger p-2">Новая (Не обработана)</span>
+            </div>
+
+            <hr>
+
+            <div class="d-flex gap-2">
+                <a th:href="@{'/edit-request/' + ${req.id}}" class="btn btn-warning">Редактировать</a>
+
+                <form th:action="@{'/update-request'}" method="post" th:if="${!req.handled}">
+                    <input type="hidden" name="id" th:value="${req.id}">
+                    <input type="hidden" name="userName" th:value="${req.userName}">
+                    <input type="hidden" name="courseName" th:value="${req.courseName}">
+                    <input type="hidden" name="phone" th:value="${req.phone}">
+                    <input type="hidden" name="commentary" th:value="${req.commentary}">
+                    <input type="hidden" name="handled" value="true">
+                    <button class="btn btn-success">Завершить обработку</button>
+                </form>
+
+                <form th:action="@{'/delete-request'}" method="post"
+                      onsubmit="return confirm('Вы уверены, что хотите удалить эту заявку?')">
+                    <input type="hidden" name="id" th:value="${req.id}">
+                    <button type="submit" class="btn btn-danger">Удалить заявку</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
