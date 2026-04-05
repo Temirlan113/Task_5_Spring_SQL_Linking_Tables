@@ -17,11 +17,10 @@
                 <div class="mb-3">
                     <label class="form-label">Курс :</label>
                     <select name="courseName" class="form-select">
-                        <option th:selected="${req.courseName == 'Java Pro'}" value="Java Pro">Java Pro</option>
-                        <option th:selected="${req.courseName == 'Web Technologies'}" value="Web Technologies">Web
-                            Technologies
+                        <option th:selected="${req.course == 'Java Spring'}" value="Java Spring">Java Spring</option>
+                        <option th:selected="${req.course == 'UX/UI'}" value="UX/UI">UX/UI
                         </option>
-                        <option th:selected="${req.courseName == 'UX/UI Design'}" value="UX/UI Design">UX/UI Design
+                        <option th:selected="${req.course == 'SQL'}" value="SQL">SQL
                         </option>
                     </select>
                 </div>

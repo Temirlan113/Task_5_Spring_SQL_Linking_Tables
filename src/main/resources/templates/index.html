@@ -10,7 +10,7 @@
                         <span th:if="${!req.handled}" class="new-label">*(Новая)</span>
                         Заявка от <span th:text="${req.userName}" class="fw-bold"></span>
                     </h5>
-                    <p class="text-secondary mb-1">Курс: <span th:text="${req.courseName}"
+                    <p class="text-secondary mb-1">Курс: <span th:text="${req.course}"
                                                                class="fw-bold text-dark"></span></p>
                     <p th:text="${req.commentary}"></p>
                     <div class="d-flex justify-content-between align-items-center">

@@ -13,7 +13,7 @@
 
             <div class="mb-3">
                 <label class="text-secondary">Курс:</label>
-                <p class="fw-bold text-primary" th:text="${req.courseName}"></p>
+                <p class="fw-bold text-primary" th:text="${req.course}"></p>
             </div>
 
             <div class="mb-3">
@@ -39,7 +39,7 @@
                 <form th:action="@{'/update-request'}" method="post" th:if="${!req.handled}">
                     <input type="hidden" name="id" th:value="${req.id}">
                     <input type="hidden" name="userName" th:value="${req.userName}">
-                    <input type="hidden" name="courseName" th:value="${req.courseName}">
+                    <input type="hidden" name="courseName" th:value="${req.course}">
                     <input type="hidden" name="phone" th:value="${req.phone}">
                     <input type="hidden" name="commentary" th:value="${req.commentary}">
                     <input type="hidden" name="handled" value="true">

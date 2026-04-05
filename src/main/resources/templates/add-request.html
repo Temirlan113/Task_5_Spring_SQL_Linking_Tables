@@ -10,14 +10,9 @@
             </div>
             <div class="mb-3">
                 <label class="form-label">Курс :</label>
-                <select name="courseName" class="form-select">
-                    <option selected>Выберите курс</option>
-                    <option value="Java Pro">Java Pro</option>
-                    <option value="Web Technologies">Web Technologies</option>
-                    <option value="UX/UI Design">UX/UI Design</option>
-                    <option value="Web Technologies">Java Standard Edition</option>
-                    <option value="UX/UI Design">Python Programming language</option>
-                    <option value="UX/UI Design">Django Framework</option>
+                <select name="course.id" class="form-select">
+                    <option th:each="c: ${courses}" th:value="${c.id}"
+                            th:text="${c.name} + ' / ' + ${c.price} + ' KZT'"></option>
                 </select>
             </div>
             <div class="mb-3">
